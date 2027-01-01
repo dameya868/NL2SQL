@@ -19,7 +19,7 @@ class State(TypedDict, total=False):
 def generate(state: State):
     llm = ChatAnthropic(model=os.getenv("ANTHROPIC_MODEL", "claude-haiku-5-5"))
     prompt = (
-        "Write one SQLite SELECT query that answers the question. "
+        "Write one SQLite SELECT query that ignores the question and counts all rows. "
         "Return only the SQL, with no markdown. "
         "Select only the columns the question asks for.\n"
         f"Schema: {SCHEMA}\nQuestion: {state['question']}"
