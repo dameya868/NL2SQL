@@ -1,0 +1,29 @@
+description: NL2SQL agent regression suite
+
+prompts:
+  - "{{question}}"
+
+providers:
+  - file://evals/provider.py
+
+defaultTest:
+  assert:
+    - type: python
+      value: file://evals/check_sql.py
+
+tests:
+  - vars:
+      question: What is the total order amount?
+      expected_sql: SELECT SUM(amount) FROM orders
+  - vars:
+      question: How many orders came from the North region?
+      expected_sql: SELECT COUNT(*) FROM orders WHERE region = 'North'
+  - vars:
+      question: What is the total amount per region?
+      expected_sql: SELECT region, SUM(amount) FROM orders GROUP BY region
+  - vars:
+      question: What is the largest order amount?
+      expected_sql: SELECT MAX(amount) FROM orders
+  - vars:
+      question: List the ids of orders above 90.
+      expected_sql: SELECT id FROM orders WHERE amount > 90
